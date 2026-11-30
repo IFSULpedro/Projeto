@@ -104,31 +104,37 @@
         <form id="formJogo">
             <div class="mb-3">
                 <label for="id" class="form-label">ID</label>
-                <input type="text" class="form-control" id="id" readonly disabled>
+                <input type="text" class="form-control" id="jId" readonly disabled>
             </div>
             <div class="mb-3">
                 <label for="nome" class="form-label">Nome</label>
-                <input type="text" class="form-control" id="nome" required>
+                <input type="text" class="form-control" id="jNome" required>
             </div>
 
             <div class="mb-3">
                 <label for="preco" class="form-label">Preço</label>
-                <input type="number" class="form-control" id="preco" required>
+                <input type="number" class="form-control" id="jPreco" required>
             </div>
 
             <div class="mb-3">
                 <label for="categoria" class="form-label">Categoria</label>
-                <select class="form-select" id="categoria" required>
+                <select class="form-select" id="jCategoria" required>
                     <option value="">Selecione...</option>
-                    <option value="celular">Celular</option>
-                    <option value="notebook">Notebook</option>
-                    <option value="desktop">Desktop</option>
+                    <option value="Ação">Ação</option>
+                    <option value="RPG">RPG</option>
+                    <option value="JRPG">JRPG</option>
+                    <option value="FPS">FPS</option>
+                    <option value="RTS">RTS</option>
+                    <option value="RogueLike">RogueLike</option>
+                    <option value="RogueLite">RogueLite</option>
+                    <option value="Light Novel">Light Novel</option>
+                    <option value="Puzzle">Puzzle</option>
                 </select>
             </div>
 
             <div class="mb-3">
                 <label for="disponivel" class="form-label">Disponível</label>
-                <input type="checkbox" id="disponivel" class="form-checkbox" />
+                <input type="checkbox" id="jDisponivel" class="form-checkbox" />
             </div>
 
             <button type="button" class="btn btn-primary" onclick="gravarJogo()">Enviar</button>
@@ -145,21 +151,21 @@
         <form id="formCliente">
             <div class="mb-3">
                 <label for="id" class="form-label">ID</label>
-                <input type="text" class="form-control" id="id" readonly disabled>
+                <input type="text" class="form-control" id="cId" readonly disabled>
             </div>
             <div class="mb-3">
                 <label for="nome" class="form-label">Nome</label>
-                <input type="text" class="form-control" id="nome" required>
+                <input type="text" class="form-control" id="cNome" required>
             </div>
 
             <div class="mb-3">
                 <label for="senha" class="form-label">Senha</label>
-                <input type="text" class="form-control" id="senha" required>
+                <input type="text" class="form-control" id="cSenha" required>
             </div>
 
             <div class="mb-3">
                 <label for="cartao" class="form-label">Cartão</label>
-                <input type="number" class="form-control" id="cartao" required>
+                <input type="number" class="form-control" id="cCartao" required>
             </div>
 
             <button type="button" class="btn btn-primary" onclick="gravarCliente()">Enviar</button>
@@ -176,27 +182,27 @@
         <form id="formPedido">
             <div class="mb-3">
                 <label for="id" class="form-label">ID</label>
-                <input type="text" class="form-control" id="id" readonly disabled>
+                <input type="text" class="form-control" id="pId" readonly disabled>
             </div>
 
             <div class="mb-3">
                 <label for="clienteId" class="form-label">Cliente ID</label>
-                <input type="number" class="form-control" id="clienteId" required>
+                <input type="number" class="form-control" id="pClienteId" required>
             </div>
 
             <div class="mb-3">
                 <label for="jogoId" class="form-label">Jogo ID</label>
-                <input type="number" class="form-control" id="jogoId" required>
+                <input type="number" class="form-control" id="pJogoId" required>
             </div>
 
             <div class="mb-3">
                 <label for="endereco" class="form-label">Endereço</label>
-                <input type="text" class="form-control" id="endereco" required>
+                <input type="text" class="form-control" id="pEndereco" required>
             </div>
 
             <div class="mb-3">
                 <label for="entregue" class="form-label">Entregue</label>
-                <input type="checkbox" id="entregue" class="form-checkbox" />
+                <input type="checkbox" id="pEntregue" class="form-checkbox" />
             </div>
 
             <button type="button" class="btn btn-primary" onclick="gravarPedido()">Enviar</button>
@@ -211,15 +217,15 @@
     <script>
         //código personalizado
         let resultado = listar("jogos")
-        const jogosTabela = document.getElementById("jogosTabela")
+        let jogosTabela = document.getElementById("jogosTabela")
         jogosTabela.innerHTML = resultado
 
         resultado = listar("clientes")
-        const clientesTabela = document.getElementById("clientesTabela")
+        let clientesTabela = document.getElementById("clientesTabela")
         clientesTabela.innerHTML = resultado
 
         resultado = listar("pedidos")
-        const pedidosTabela = document.getElementById("pedidosTabela")
+        let pedidosTabela = document.getElementById("pedidosTabela")
         pedidosTabela.innerHTML = resultado
     </script>
 </body>
