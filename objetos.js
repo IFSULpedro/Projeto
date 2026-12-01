@@ -33,6 +33,7 @@ function listar(tipo) {
             jogos.forEach(j => {
             //let categoriaPortuga = p.categoria ? "Sim" : "Não"
             retorno += ` <tr>
+                        <td>${j.jId}</td>
                         <td>${j.jNome}</td>
                         <td>${j.jPreco}</td>
                         <td>${j.jCategoria}</td>
@@ -50,6 +51,7 @@ function listar(tipo) {
             clientes.forEach(c => {
             //let categoriaPortuga = p.categoria ? "Sim" : "Não"
             retorno += ` <tr>
+                        <td>${c.cId}</td>
                         <td>${c.cNome}</td>
                         <td>${c.cSenha}</td>
                         <td>${c.cCartao}</td>
@@ -66,6 +68,7 @@ function listar(tipo) {
             pedidos.forEach(p => {
             //let categoriaPortuga = p.categoria ? "Sim" : "Não"
             retorno += ` <tr>
+                        <td>${p.pId}</td>
                         <td>${p.pClienteId}</td>
                         <td>${p.pJogoId}</td>
                         <td>${p.pEndereco}</td>
@@ -83,40 +86,82 @@ function listar(tipo) {
     return retorno
 }
 
-function adicionarJogo(nome, preco, categoria, disponivel) {
+function adicionarJogo(id, nome, preco, categoria, disponivel) {
     //pega o ultimo id disponível e adiciona um para o novo produto
-    let novoid = jogos[jogos.length - 1].id + 1
-    const novo = { jId: novoid, jNome: nome, jPreco: preco, jCategoria: categoria, jDisponivel: disponivel }
-    jogos.push(novo)
-    persistir("jogos", jogos)
-    //atualizar a lista
-    let resultado = listar("jogos")
-    const tabela = document.getElementById("jogosTabela")
-    tabela.innerHTML = resultado
+    let novoid = null
+
+    if (id == null || id == "") {
+        novoid = Number(jogos[jogos.length - 1].jId) + 1
+        const novo = { jId: novoid, jNome: nome, jPreco: preco, jCategoria: categoria, jDisponivel: disponivel }
+        jogos.push(novo)
+        persistir("jogos", jogos)
+        //atualizar a lista
+        let resultado = listar("jogos")
+        const tabela = document.getElementById("jogosTabela")
+        tabela.innerHTML = resultado
+    } else {
+        novoid = Number(id)
+        const registro = jogos.find(j => j.jId === novoid);
+        const novo = { jNome: nome, jPreco: preco, jCategoria: categoria, jDisponivel: disponivel }
+        Object.assign(registro, novo);
+        persistir("jogos", jogos)
+        //atualizar a lista
+        let resultado = listar("jogos")
+        const tabela = document.getElementById("jogosTabela")
+        tabela.innerHTML = resultado
+    }
 }
 
-function adicionarCliente(nome, senha, cartao) {
+function adicionarCliente(id, nome, senha, cartao) {
     //pega o ultimo id disponível e adiciona um para o novo produto
-    let novoid = clientes[clientes.length - 1].id + 1
-    const novo = { cId: novoid, cNome: nome, cSenha: senha, cCartao: cartao }
-    clientes.push(novo)
-    persistir("clientes", clientes)
-    //atualizar a lista
-    let resultado = listar("clientes")
-    const tabela = document.getElementById("clientesTabela")
-    tabela.innerHTML = resultado
+    let novoid = null
+
+    if (id == null || id == "") {
+        novoid = Number(clientes[clientes.length - 1].cId) + 1
+        const novo = { cId: novoid, cNome: nome, cSenha: senha, cCartao: cartao }
+        clientes.push(novo)
+        persistir("clientes", clientes)
+        //atualizar a lista
+        let resultado = listar("clientes")
+        const tabela = document.getElementById("clientesTabela")
+        tabela.innerHTML = resultado
+    } else {
+        novoid = Number(id)
+        const registro = clientes.find(c => c.cId === novoid);
+        const novo = { cNome: nome, cSenha: senha, cCartao: cartao }
+        Object.assign(registro, novo);
+        persistir("clientes", clientes)
+        //atualizar a lista
+        let resultado = listar("clientes")
+        const tabela = document.getElementById("clientesTabela")
+        tabela.innerHTML = resultado
+    }
 }
 
-function adicionarPedido(clienteId, jogoId, endereco, entregue) {
+function adicionarPedido(id, clienteId, jogoId, endereco, entregue) {
     //pega o ultimo id disponível e adiciona um para o novo produto
-    let novoid = pedidos[pedidos.length - 1].id + 1
-    const novo = { pId: novoid, pClienteId: clienteId, pJogoId: jogoId, pEndereco: endereco, pEntregue: entregue }
-    pedidos.push(novo)
-    persistir("pedidos", pedidos)
-    //atualizar a lista
-    let resultado = listar("pedidos")
-    const tabela = document.getElementById("pedidosTabela")
-    tabela.innerHTML = resultado
+    let novoid = null
+    
+    if (id == null || id == "") {
+        novoid = Number(pedidos[pedidos.length - 1].pId) + 1
+        const novo = { pId: novoid, pClienteId: clienteId, pJogoId: jogoId, pEndereco: endereco, pEntregue: entregue }
+        pedidos.push(novo)
+        persistir("pedidos", pedidos)
+        //atualizar a lista
+        let resultado = listar("pedidos")
+        const tabela = document.getElementById("pedidosTabela")
+        tabela.innerHTML = resultado
+    } else {
+        novoid = Number(id)
+        const registro = pedidos.find(p => p.pId === novoid);
+        const novo = { pClienteId: clienteId, pJogoId: jogoId, pEndereco: endereco, pEntregue: entregue }
+        Object.assign(registro, novo);
+        persistir("pedidos", pedidos)
+        //atualizar a lista
+        let resultado = listar("pedidos")
+        const tabela = document.getElementById("pedidosTabela")
+        tabela.innerHTML = resultado
+    }
 }
 
 function buscar(id, tipo) {
@@ -219,30 +264,33 @@ function recuperarRegistros(chave) {
 }
 
 function gravarJogo() {
+    let id = document.getElementById("jId").value
     let nome = document.getElementById("jNome").value
     let preco = document.getElementById("jPreco").value
     let categoria = document.getElementById("jCategoria").value
     let disponivel = document.getElementById("jDisponivel").checked
-    adicionarJogo(nome, preco, categoria, disponivel)
+    adicionarJogo(id, nome, preco, categoria, disponivel)
     //mostra mensagem "bonitinha"
     document.getElementById("formJogo").reset()
 }
 
 function gravarCliente() {
+    let id = document.getElementById("cId").value
     let nome = document.getElementById("cNome").value
     let senha = document.getElementById("cSenha").value
     let cartao = document.getElementById("cCartao").value
-    adicionarCliente(nome, senha, cartao)
+    adicionarCliente(id, nome, senha, cartao)
     //mostra mensagem "bonitinha"
     document.getElementById("formCliente").reset()
 }
 
 function gravarPedido() {
+    let id = document.getElementById("pId").value
     let clienteId = document.getElementById("pClienteId").value
     let jogoId = document.getElementById("pJogoId").value
     let endereco = document.getElementById("pEndereco").value
     let entregue = document.getElementById("pEntregue").checked
-    adicionarPedido(clienteId, jogoId, endereco, entregue)
+    adicionarPedido(id, clienteId, jogoId, endereco, entregue)
     //mostra mensagem "bonitinha"
     document.getElementById("formPedido").reset()
 }
